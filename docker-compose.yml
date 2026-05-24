@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  es-node01:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    container_name: es-node01
+    environment:
+      - node.name=es-node01
+      - cluster.name=dse-cluster
+      - discovery.seed_hosts=es-node02
+      - cluster.initial_master_nodes=es-node01,es-node02
+      - xpack.security.enabled=false
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    ports:
+      - 9200:9200
+
+  es-node02:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    container_name: es-node02
+    environment:
+      - node.name=es-node02
+      - cluster.name=dse-cluster
+      - discovery.seed_hosts=es-node01
+      - cluster.initial_master_nodes=es-node01,es-node02
+      - xpack.security.enabled=false
+      - bootstrap.memory_lock=true
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
